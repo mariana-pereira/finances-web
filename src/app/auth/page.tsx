@@ -38,7 +38,7 @@ export default function Auth() {
   async function signInUser(data: AuthFormData) {
     try {
       setLoading(true);
-      const response = await api.post("/auth/signin", data);
+      const response = await api.post("/auth/login", data);
       localStorage.setItem("token", response.data.access_token);
       requestAnimationFrame(() => router.push("/home"));
       setLoading(false);
